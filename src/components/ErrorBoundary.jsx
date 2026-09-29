@@ -1,4 +1,5 @@
 import React from "react";
+import ErrorPage from "../pages/ErrorPage/ErrorPage";
 
 class ErrorBoundary extends React.Component {
   constructor(props) {

@@ -1,0 +1,102 @@
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  white-space: nowrap;
+}   
+
+/* Settings */
+
+.table-settings {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.table-settings div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.table-settings label {
+  font-weight: 600;
+}
+
+.table-settings input {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.table-settings button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #15803d;
+  color: white;
+  cursor: pointer;
+}
+
+.table-settings button:hover {
+  background: #166534;
+}
+
+
+/* Table */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  border: 1px solid #d1d5db;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #15803d;
+  color: white;
+}
+
+td:first-child {
+  font-weight: bold;
+  background: #f1f5f9;
+}
+
+
+/* Cell input */
+
+td input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+
+  text-align: center;
+}
+
+td input:focus {
+  outline: 2px solid #15803d;
+}
