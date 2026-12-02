@@ -1,5 +1,12 @@
 import React, { useState } from "react";
 import "./TennisCourt.css";
+import DynamicScoreTable from "../DynamicScoreTable/DynamicScoreTable";
+
+import { data1 } from "../../data/dummy_score.js";
+const data = data1;
+const tableFormat = [{headers:{rowHeader:["Team"],columnHeader:["Game 1", "Game 2", "Game 3","Total"]},
+                      Count:{rowCount:2,columnCount:5}
+}];
 
 const TennisCourt = () => {
   const [selectedArea, setSelectedArea] = useState(null);
@@ -87,6 +94,21 @@ const TennisCourt = () => {
           <p>Select an area on the court</p>
         )}
       </div>
+
+{/* ==================================================
+          SCORE TABLE CONFIGURATION
+      ================================================== */}
+
+      <div className="score-section">
+
+        <DynamicScoreTable 
+        tableData={data}
+        tableFormat={tableFormat}
+        />
+
+        
+        </div>
+
     </div>
   );
 };

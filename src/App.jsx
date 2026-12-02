@@ -38,7 +38,7 @@ function App() {
           <Route path="/VolleyballCourt" element={<VolleyballCourt />} />
           <Route path="/FootballCourt" element={<FootballCourt />} />
 {/* Must be last */}
-          <Route path="*" element={<ErrorPage />} />
+          <Route path="*" element={<ErrorPage />} /> 
         </Routes>
       </Layout>
       </div>
