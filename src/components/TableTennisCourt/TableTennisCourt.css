@@ -181,55 +181,121 @@
   right: calc(50% - 16px);
 }
 
-/* Player areas */
+/* Player areas: each button covers one full half of the table */
 
 .table-area {
   position: absolute;
 
-  top: 8%;
-  bottom: 8%;
+  top: 3%;
+  bottom: 3%;
 
-  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   border: none;
 
   background: transparent;
 
-  color: transparent;
+  color: #fff;
 
   cursor: pointer;
 
   z-index: 5;
 
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: background 0.2s ease;
+}
+
+.table-side-left {
+  left: 3.5%;
+
+  width: 46%;
+}
+
+.table-side-right {
+  right: 3.5%;
+
+  width: 46%;
 }
 
 .table-area:hover {
   background: rgba(255, 255, 255, 0.12);
-
-  color: white;
 }
 
-.table-area span {
-  padding: 8px 14px;
+.table-area:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+}
 
-  border-radius: 6px;
+.table-area:focus-visible {
+  outline: 3px solid #facc15;
+
+  outline-offset: -3px;
+}
+
+.table-area:disabled {
+  cursor: default;
+}
+
+.table-area:disabled:hover {
+  background: transparent;
+}
+
+/* Player name, score and serve marker */
+
+.table-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 10px 18px;
 
   background: rgba(0, 0, 0, 0.5);
 
-  font-size: 14px;
+  border-bottom: 4px solid var(--player);
 
-  font-weight: 600;
+  border-radius: 10px;
+
+  pointer-events: none;
+
+  transition: border-color 0.4s ease;
 }
 
-.player-one {
-  left: 5%;
+.table-name {
+  max-width: 200px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 16px;
+
+  font-weight: 700;
 }
 
-.player-two {
-  right: 5%;
+.table-score {
+  font-size: 44px;
+
+  font-weight: 700;
+
+  line-height: 1;
+}
+
+.table-serve {
+  min-height: 1.2em;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  color: #fde68a;
+}
+
+.table-hint {
+  font-size: 12px;
+
+  opacity: 0.8;
 }
 
 /* Center marks */
@@ -336,15 +402,140 @@
     border-width: 5px;
   }
 
-  .table-area span {
-    padding: 6px 9px;
+  .table-label {
+    padding: 6px 10px;
+  }
 
-    font-size: 11px;
+  .table-name {
+    max-width: 90px;
+
+    font-size: 12px;
+  }
+
+  .table-score {
+    font-size: 30px;
+  }
+
+  .table-serve,
+  .table-hint {
+    font-size: 10px;
   }
 
   .game-info {
     grid-template-columns: 1fr;
 
     gap: 18px;
+  }
+}
+
+
+/* Decorations never block taps on the table halves */
+
+.table-center-line,
+.table-net,
+.table-net-post,
+.center-mark {
+  pointer-events: none;
+}
+
+/* Live score strip */
+
+.tt-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+
+  width: min(850px, 92vw);
+
+  margin: 0 auto 30px;
+}
+
+.tt-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  background: var(--player);
+
+  color: #fff;
+
+  transition: background 0.4s ease;
+}
+
+.tt-player-right {
+  flex-direction: row-reverse;
+
+  text-align: right;
+}
+
+.tt-player span {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-weight: 600;
+}
+
+.tt-player strong {
+  font-size: 2rem;
+
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 90px;
+
+  padding: 0 14px;
+
+  border-radius: 10px;
+
+  background: #1f2937;
+
+  color: #fff;
+
+  text-align: center;
+}
+
+.tt-center span {
+  font-weight: 700;
+}
+
+.tt-center small {
+  font-size: 12px;
+
+  opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+  .tt-strip {
+    gap: 6px;
+  }
+
+  .tt-player {
+    padding: 8px 10px;
+  }
+
+  .tt-player strong {
+    font-size: 1.5rem;
+  }
+
+  .tt-center {
+    min-width: 64px;
+
+    padding: 0 8px;
   }
 }

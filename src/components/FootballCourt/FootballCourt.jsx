@@ -1,23 +1,43 @@
-import React, { useState } from "react";
+import React from "react";
 import "./FootballCourt.css";
-import DynamicScoreTable from "../DynamicScoreTable/DynamicScoreTable";
-
-import { data1 } from "../../data/dummy_score.js";
-const data = data1;
-const tableFormat = [{headers:{rowHeader:["Team"],columnHeader:["Game 1", "Game 2", "Game 3","Total"]},
-                      Count:{rowCount:2,columnCount:5}
-}];
+import FootballScoreBoard from "../FootballScoreBoard/FootballScoreBoard";
+import useFootballMatch, {
+  TEAM_COLORS,
+} from "../FootballScoreBoard/useFootballMatch";
 
 const FootballCourt = () => {
-  const [selectedZone, setSelectedZone] = useState(null);
+  const match = useFootballMatch();
+  const {
+    displayName,
+    totals,
+    left,
+    right,
+    periodLabel,
+    finished,
+    isDraw,
+    winner,
+    last,
+    addGoalOnSide,
+  } = match;
 
-  const handleZoneClick = (zone) => {
-    setSelectedZone(zone);
-  };
+  const sides = [
+    { side: "left", team: left },
+    { side: "right", team: right },
+  ];
+
+  let status = "Tap a half of the pitch to score a goal for the team on that side.";
+  if (finished) {
+    status = isDraw
+      ? `Full time: draw, ${totals[0]} to ${totals[1]}.`
+      : `Full time: ${displayName(winner)} wins ${totals[winner]} to ${
+          totals[1 - winner]
+        }.`;
+  } else if (last) {
+    status = `Goal for ${displayName(last.team)}`;
+  }
 
   return (
     <div className="football-page">
-
       {/* Header */}
       <div className="football-header">
         <div>
@@ -25,43 +45,53 @@ const FootballCourt = () => {
           <p>105m × 68m</p>
         </div>
 
-        {selectedZone && (
-          <div className="football-selected">
-            Selected: <strong>{selectedZone}</strong>
+        <div className="football-selected" aria-live="polite">
+          {status}
+        </div>
+      </div>
+
+      {/* Live strip: always shows the team on the left first */}
+      <div className="fb-strip">
+        {sides.map(({ side, team }) => (
+          <div
+            key={side}
+            className={`fb-team fb-team-${side}`}
+            style={{ "--team": TEAM_COLORS[team] }}
+          >
+            <span>{displayName(team)}</span>
+            <strong>{totals[team]}</strong>
           </div>
-        )}
+        ))}
+        <div className="fb-period">{finished ? "Full time" : periodLabel}</div>
       </div>
 
       {/* Field */}
       <div className="football-container">
-
         <div className="football-field">
-
           {/* =====================================
-              LEFT HALF
+              CLICKABLE HALVES
+              A tap scores a goal for the team on that side
           ====================================== */}
 
-          <button
-            className={`football-half left-half ${
-              selectedZone === "Left Half" ? "selected" : ""
-            }`}
-            onClick={() => handleZoneClick("Left Half")}
-          >
-            <span className="half-label">LEFT HALF</span>
-          </button>
-
-          {/* =====================================
-              RIGHT HALF
-          ====================================== */}
-
-          <button
-            className={`football-half right-half ${
-              selectedZone === "Right Half" ? "selected" : ""
-            }`}
-            onClick={() => handleZoneClick("Right Half")}
-          >
-            <span className="half-label">RIGHT HALF</span>
-          </button>
+          {sides.map(({ side, team }) => (
+            <button
+              key={side}
+              type="button"
+              className={`football-half ${side}-half`}
+              style={{ "--team": TEAM_COLORS[team] }}
+              disabled={finished}
+              aria-label={`Add a goal for ${displayName(team)}`}
+              onClick={() => addGoalOnSide(side)}
+            >
+              <span className="half-label">
+                <span className="half-name">{displayName(team)}</span>
+                <span className="half-score">{totals[team]}</span>
+                <span className="half-hint">
+                  {finished ? "Full time" : "Tap to add a goal"}
+                </span>
+              </span>
+            </button>
+          ))}
 
           {/* =====================================
               FIELD MARKINGS
@@ -118,13 +148,9 @@ const FootballCourt = () => {
               FIELD LABELS
           ====================================== */}
 
-          <div className="field-label left-label">
-            GOAL
-          </div>
+          <div className="field-label left-label">GOAL</div>
 
-          <div className="field-label right-label">
-            GOAL
-          </div>
+          <div className="field-label right-label">GOAL</div>
 
           {/* =====================================
               DIMENSIONS
@@ -137,9 +163,7 @@ const FootballCourt = () => {
           <div className="field-width">
             <span>68 m</span>
           </div>
-
         </div>
-
       </div>
 
       {/* =====================================
@@ -147,7 +171,6 @@ const FootballCourt = () => {
       ====================================== */}
 
       <div className="football-info">
-
         <div className="football-info-card">
           <span>Field Length</span>
           <strong>105 m</strong>
@@ -167,47 +190,15 @@ const FootballCourt = () => {
           <span>Goal</span>
           <strong>7.32 × 2.44 m</strong>
         </div>
-
       </div>
 
-      {/* =====================================
-          BOOKING
-      ====================================== */}
-
-      {selectedZone && (
-        <div className="football-booking">
-
-          <div>
-            <span>Selected Area</span>
-            <strong>{selectedZone}</strong>
-          </div>
-
-          <button
-            onClick={() =>
-              alert(`Booking ${selectedZone}`)
-            }
-          >
-            Book Football Court
-          </button>
-
-        </div>
-      )}
-
-
-{/* ==================================================
-          SCORE TABLE CONFIGURATION
+      {/* ==================================================
+          SCORE TABLE
       ================================================== */}
 
       <div className="score-section">
-
-        <DynamicScoreTable 
-        tableData={data}
-        tableFormat={tableFormat}
-        />
-
-        
-        </div>
-
+        <FootballScoreBoard match={match} />
+      </div>
     </div>
   );
 };

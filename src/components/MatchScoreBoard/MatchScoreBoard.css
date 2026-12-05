@@ -1,0 +1,116 @@
+.ms {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 12px;
+}
+
+.ms-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ms-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.ms-name-field input {
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+.ms-table-wrap {
+  overflow-x: auto;
+}
+
+.ms-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background: #fff;
+}
+
+.ms-table th,
+.ms-table td {
+  border: 1px solid #ccc;
+  padding: 10px 8px;
+}
+
+.ms-table thead th {
+  background: #f3f5f4;
+  font-weight: 600;
+}
+
+.ms-table tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.ms-table td {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-side {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #666;
+}
+
+.ms-table thead .ms-current {
+  background: #fef3c7;
+}
+
+.ms-table td.ms-current {
+  background: #fffbeb;
+  font-weight: 700;
+}
+
+.ms-table td.ms-game-won {
+  background: #e3f4e6;
+  font-weight: 700;
+}
+
+.ms-total {
+  font-weight: 700;
+}
+
+.ms-winner .ms-side {
+  color: #2d7d3f;
+  font-weight: 600;
+}
+
+.ms-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ms-actions button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ms-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ms-name-field input:focus-visible,
+.ms-actions button:focus-visible {
+  outline: 2px solid #1a6fd1;
+  outline-offset: 2px;
+}

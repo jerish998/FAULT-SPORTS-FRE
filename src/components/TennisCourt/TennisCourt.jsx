@@ -1,19 +1,41 @@
-import React, { useState } from "react";
+import React from "react";
 import "./TennisCourt.css";
-import DynamicScoreTable from "../DynamicScoreTable/DynamicScoreTable";
-
-import { data1 } from "../../data/dummy_score.js";
-const data = data1;
-const tableFormat = [{headers:{rowHeader:["Team"],columnHeader:["Game 1", "Game 2", "Game 3","Total"]},
-                      Count:{rowCount:2,columnCount:5}
-}];
+import TennisScoreBoard from "../TennisScoreBoard/TennisScoreBoard";
+import useTennisMatch, {
+  PLAYER_COLORS,
+} from "../TennisScoreBoard/useTennisMatch";
 
 const TennisCourt = () => {
-  const [selectedArea, setSelectedArea] = useState(null);
+  const match = useTennisMatch();
+  const {
+    displayName,
+    setsWon,
+    games,
+    pointsDisplay,
+    situation,
+    sets,
+    left,
+    right,
+    server,
+    finished,
+    winner,
+    last,
+    addPointOnSide,
+  } = match;
 
-  const handleCourtClick = (area) => {
-    setSelectedArea(area);
-  };
+  const sides = [
+    { side: "left", player: left },
+    { side: "right", player: right },
+  ];
+
+  let status = "Tap an end of the court to add a point for the player on that side.";
+  if (finished) {
+    status = `Match over. ${displayName(winner)} wins ${setsWon[winner]} sets to ${
+      setsWon[1 - winner]
+    }.`;
+  } else if (last) {
+    status = `Point for ${displayName(last.player)}`;
+  }
 
   return (
     <div className="tennis-page">
@@ -22,22 +44,45 @@ const TennisCourt = () => {
 
         <h1>Tennis Court</h1>
 
-        <p>
-          Select an area of the court
-        </p>
+        <p>Tap an end of the court to score a point</p>
+      </div>
+
+      {/* Live strip: always shows the player on the left first */}
+      <div className="tn-strip">
+        {sides.map(({ side, player }) => (
+          <div
+            key={side}
+            className={`tn-player tn-player-${side}`}
+            style={{ "--player": PLAYER_COLORS[player] }}
+          >
+            <span>{displayName(player)}</span>
+            <strong>{finished ? "–" : pointsDisplay[player]}</strong>
+          </div>
+        ))}
+        <div className="tn-center">
+          <span>{finished ? "Final" : `Set ${sets.length + 1}`}</span>
+          {!finished && (
+            <small>
+              Games {games[left]} – {games[right]}
+            </small>
+          )}
+          <small>
+            Sets {setsWon[left]} – {setsWon[right]}
+          </small>
+          {situation && <em>{situation}</em>}
+        </div>
       </div>
 
       <div className="tennis-court-wrapper">
         <div className="tennis-court">
-
-          {/* Court boundary */}
+          {/* Court boundary (doubles lines) */}
           <div className="court-boundary" />
 
-          {/* Singles court */}
-          <div className="singles-left" />
-          <div className="singles-right" />
+          {/* Singles sidelines */}
+          <div className="singles-top" />
+          <div className="singles-bottom" />
 
-          {/* Service boxes */}
+          {/* Service lines */}
           <div className="service-line-left" />
           <div className="service-line-right" />
 
@@ -50,68 +95,50 @@ const TennisCourt = () => {
           </div>
 
           {/* Net posts */}
-          <div className="tennis-post left-post" />
-          <div className="tennis-post right-post" />
+          <div className="tennis-post tennis-post-top" />
+          <div className="tennis-post tennis-post-bottom" />
 
-          {/* Clickable areas */}
-          <button
-            className="tennis-area top-left"
-            onClick={() => handleCourtClick("Top Left")}
-          >
-            Top Left
-          </button>
-
-          <button
-            className="tennis-area top-right"
-            onClick={() => handleCourtClick("Top Right")}
-          >
-            Top Right
-          </button>
-
-          <button
-            className="tennis-area bottom-left"
-            onClick={() => handleCourtClick("Bottom Left")}
-          >
-            Bottom Left
-          </button>
-
-          <button
-            className="tennis-area bottom-right"
-            onClick={() => handleCourtClick("Bottom Right")}
-          >
-            Bottom Right
-          </button>
-
+          {/* Clickable ends: a tap adds a point for the player on that side */}
+          {sides.map(({ side, player }) => (
+            <button
+              key={side}
+              type="button"
+              className={`tennis-area tennis-side-${side}`}
+              style={{ "--player": PLAYER_COLORS[player] }}
+              disabled={finished}
+              aria-label={`Add a point for ${displayName(player)}`}
+              onClick={() => addPointOnSide(side)}
+            >
+              <span className="tennis-label">
+                <span className="tennis-name">{displayName(player)}</span>
+                <span className="tennis-score">
+                  {finished ? "–" : pointsDisplay[player]}
+                </span>
+                <span className="tennis-serve">
+                  {server === player ? "● Serving" : ""}
+                </span>
+                <span className="tennis-hint">
+                  {finished ? "Match over" : "Tap to add a point"}
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="tennis-info">
-        {selectedArea ? (
-          <p>
-            Selected area: <strong>{selectedArea}</strong>
-          </p>
-        ) : (
-          <p>Select an area on the court</p>
-        )}
+      <div className="tennis-info" aria-live="polite">
+        <p>{status}</p>
       </div>
 
-{/* ==================================================
-          SCORE TABLE CONFIGURATION
+      {/* ==================================================
+          SCORE TABLE
       ================================================== */}
 
       <div className="score-section">
-
-        <DynamicScoreTable 
-        tableData={data}
-        tableFormat={tableFormat}
-        />
-
-        
-        </div>
-
+        <TennisScoreBoard match={match} />
+      </div>
     </div>
   );
 };
 
 export default TennisCourt;
-

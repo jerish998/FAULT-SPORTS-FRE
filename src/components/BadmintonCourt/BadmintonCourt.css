@@ -221,52 +221,71 @@
 
 
 /* =====================================================
-   CLICKABLE AREAS
+   CLICKABLE AREAS (each covers one full half of the court)
    ===================================================== */
 
 .court-area {
   position: absolute;
-
   top: 18px;
   bottom: 18px;
-
-  width: 24%;
-
+  width: calc(50% - 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
-
   background: transparent;
-
-  color: transparent;
-
+  color: white;
   cursor: pointer;
-
   z-index: 3;
-
   transition: background 0.2s ease;
 }
 
 .court-area:hover {
   background: rgba(255, 255, 255, 0.12);
-
-  color: white;
 }
 
-.court-area span {
-  padding: 8px 15px;
+.court-area:active {
+  background: rgba(255, 255, 255, 0.25);
+}
 
+.court-area:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: -3px;
+}
+
+.court-area:disabled {
+  cursor: default;
+  background: transparent;
+}
+
+.court-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px;
   background: rgba(0, 0, 0, 0.55);
-
-  border-radius: 6px;
-
+  border-radius: 8px;
   font-size: 14px;
+  pointer-events: none;
+}
+
+.court-label strong {
+  font-size: 18px;
+}
+
+.court-score {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .left-area {
-  left: 8%;
+  left: 18px;
 }
 
 .right-area {
-  right: 8%;
+  right: 18px;
 }
 
 

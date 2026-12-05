@@ -1,39 +1,34 @@
-import React, { useState } from "react";
+import React from "react";
 import "./BadmintonCourt.css";
-import DynamicScoreTable from "../DynamicScoreTable/DynamicScoreTable";
-import { data1 } from "../../data/dummy_score.js";
-const data = data1;
-const tableFormat = [{headers:{rowHeader:["Team"],columnHeader:["Game 1", "Game 2", "Game 3","Total"]},
-                      Count:{rowCount:2,columnCount:5}
-}];
-
+import MatchScoreBoard from "../MatchScoreBoard/MatchScoreBoard";
+import useBadmintonMatch from "../MatchScoreBoard/useBadmintonMatch";
 
 const BadmintonCourt = () => {
-  const [selectedArea, setSelectedArea] = useState(null);
+  const match = useBadmintonMatch();
+  const { displayName, scores, game, left, right, matchWinner, addPointOnSide } =
+    match;
 
-  const handleCourtClick = (area) => {
-    setSelectedArea(area);
-  };
+  const over = matchWinner !== null;
+
+  const sides = [
+    { key: "left", player: left },
+    { key: "right", player: right },
+  ];
 
   return (
     <div className="badminton-page">
-
       <div className="court-header">
         <h1>Badminton Court</h1>
       </div>
 
       <div className="court-wrapper">
         <div className="court">
-
           {/* Outer court */}
           <div className="court-lines"></div>
 
           {/* Singles sidelines */}
           <div className="singles-line left-single-line"></div>
           <div className="singles-line right-single-line"></div>
-
-          {/* Long service lines */}
- 
 
           {/* Short service lines */}
           <div className="short-service-line left-short-service"></div>
@@ -43,20 +38,22 @@ const BadmintonCourt = () => {
           <div className="middle-line left-middle-line"></div>
           <div className="middle-line right-middle-line"></div>
 
-          {/* Clickable areas */}
-          <button
-            className="court-area left-area"
-            onClick={() => handleCourtClick("Left Service Area")}
-          >
-            <span>Left</span>
-          </button>
-
-          <button
-            className="court-area right-area"
-            onClick={() => handleCourtClick("Right Service Area")}
-          >
-            <span>Right</span>
-          </button>
+          {/* Clickable halves: a tap adds a point for whoever is on that side */}
+          {sides.map(({ key, player }) => (
+            <button
+              key={key}
+              type="button"
+              className={`court-area ${key}-area`}
+              disabled={over}
+              aria-label={`Add point for ${displayName(player)}`}
+              onClick={() => addPointOnSide(key)}
+            >
+              <span className="court-label">
+                <strong>{displayName(player)}</strong>
+                <span className="court-score">{scores[player][game]}</span>
+              </span>
+            </button>
+          ))}
 
           {/* Net */}
           <div className="net"></div>
@@ -64,33 +61,25 @@ const BadmintonCourt = () => {
           {/* Net posts */}
           <div className="net-post left-post"></div>
           <div className="net-post right-post"></div>
-
         </div>
       </div>
 
       <div className="court-info">
-        {selectedArea ? (
+        {over ? (
           <p>
-            Selected: <strong>{selectedArea}</strong>
+            Match over. <strong>{displayName(matchWinner)}</strong> wins.
           </p>
         ) : (
-          <p>Select an area on the court</p>
+          <p>
+            Game {game + 1}. Tap a side of the court to add a point for that
+            player.
+          </p>
         )}
       </div>
 
-      {/* ==================================================
-          SCORE TABLE CONFIGURATION
-      ================================================== */}
-
       <div className="score-section">
-
-        <DynamicScoreTable 
-        tableData={data}
-        tableFormat={tableFormat}
-        />
-
-        
-        </div>
+        <MatchScoreBoard match={match} />
+      </div>
     </div>
   );
 };

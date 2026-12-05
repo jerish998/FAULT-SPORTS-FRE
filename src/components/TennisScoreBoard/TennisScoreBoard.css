@@ -1,0 +1,153 @@
+.tns {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 12px;
+  text-align: left;
+}
+
+.tns-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tns-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.tns-field input,
+.tns-field select {
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tns-field select:disabled {
+  opacity: 0.6;
+}
+
+.tns-field small {
+  color: #777;
+}
+
+.tns-format {
+  max-width: 260px;
+  margin-bottom: 16px;
+}
+
+.tns-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.tns-table-wrap {
+  overflow-x: auto;
+}
+
+.tns-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background: #fff;
+}
+
+.tns-table th,
+.tns-table td {
+  border: 1px solid #ccc;
+  padding: 10px 8px;
+}
+
+.tns-table thead th {
+  background: #f3f5f4;
+  font-weight: 600;
+}
+
+.tns-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tns-table td {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tns-side {
+  display: block;
+  margin: 2px 0 0 18px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #666;
+}
+
+.tns-table thead .tns-current {
+  background: #fef3c7;
+}
+
+.tns-table td.tns-current {
+  background: #fffbeb;
+  font-weight: 700;
+}
+
+.tns-table td.tns-set-won {
+  background: #e3f4e6;
+  font-weight: 700;
+}
+
+.tns-total {
+  font-weight: 700;
+}
+
+.tns-points {
+  min-width: 56px;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+.tns-winner .tns-side {
+  color: #2d7d3f;
+  font-weight: 600;
+}
+
+.tns-winner .tns-total {
+  background: #e3f4e6;
+}
+
+.tns-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tns-actions button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tns-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tns-field input:focus-visible,
+.tns-field select:focus-visible,
+.tns-actions button:focus-visible {
+  outline: 2px solid #1a6fd1;
+  outline-offset: 2px;
+}
